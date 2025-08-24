@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Silder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 800px;
+            height: 400px;
+            margin: 50px auto;
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+            overflow: hidden;
+            display: flex;
+
+
+        }
+
+        .item {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            transform: translatex(0);
+            transition: 0.6s;
+            flex-shrink: 0;
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn_cantainer {
+            width: 800px;
+            margin: auto;
+            position: relative;
+            text-align: center;
+        }
+
+        button {
+            position: absolute;
+            padding: 10PX;
+            border-radius: 20PX;
+            border: none;
+            background-color: aqua;
+
+
+        }
+
+        button:nth-child(1) {
+            left: 40%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header start -->
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="todolist.html"><img src="img/JavaScript-Logo.png" alt=""></a>
+            </div>
+            <ul>
+                <li><a href="todolist.html">To-Do App</a></li>
+                <li><a href="form.html">Form Curriculum</a></li>
+                <li><a href="colorpiker.html">color piker</a></li>
+                <li><a href="imagesilder.html">Image Silder</a></li>
+                <li><a href="Accordion.html">Accordion</a></li>
+                <li><a href="imagegallery.html">Image Gallery</a></li>
+            </ul>
+
+        </nav>
+
+
+    </header>
+    <!-- header end -->
+     <!-- container start -->
+    <div class="container">
+        <div class="item">
+            <img src="img/Food image.jpg" alt="">
+
+        </div>
+        <div class="item">
+            <img src="img/Phuket.jpg" alt="">
+
+        </div>
+        <div class="item">
+            <img src="img/city.jpeg" alt="">
+
+        </div>
+
+        <div class="item">
+            <img src="img/Roma.jpg" alt="">
+
+        </div>
+        <div class="item">
+            <img src="img/Travel_Articles1.jpg" alt="">
+
+        </div>
+        <div class="item">
+            <img src="img/Travel_Articles2.jpg" alt="">
+
+        </div>
+
+
+    </div>
+    <!-- container end -->
+     <!-- btn start -->
+    <div class="btn_cantainer">
+        <button onclick="nextSlide()">Next</button>
+        <button onclick="backSlide()">Back</button>
+
+    </div>
+    <!-- btn end  -->
+     <!-- script start -->
+    <script>
+        let images = document.getElementsByClassName("item");
+        let pos = 0;
+
+        function nextSlide() {
+            if (images.length - 1 <= pos) return;
+            pos++;
+            for (image of images) {
+
+
+                image.style.transform = `translatex(-${pos * 100}%)`;
+
+            }
+
+        }
+        function backSlide() {
+            if (pos == 0) return;
+            pos--;
+            for (image of images) {
+
+
+                image.style.transform = `translatex(-${pos * 100}%)`;
+
+            }
+
+        }
+
+
+    </script>
+    <!-- script end -->
+
+
+</body>
+
+</html>

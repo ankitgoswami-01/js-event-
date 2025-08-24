@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>color piker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        .parent {
+            width: 100%;
+            padding: 16px;
+            /* border: 2px solid red ; */
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 50px auto;
+
+        }
+
+        .box {
+            width: 18%;
+            height: 200px;
+            /* border: 2px solid green; */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+            font-family: 'Courier New', Courier, monospace;
+
+        }
+
+        .overlay {
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            top: 0;
+            left: 0%;
+            background-color: aqua;
+            transform: scale(0);
+            transition: 0.3s;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bolder;
+            font-size: 25px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!--header start  -->
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="todolist.html"><img src="img/JavaScript-Logo.png" alt=""></a>
+            </div>
+            <ul>
+                <li><a href="todolist.html">To-Do App</a></li>
+                <li><a href="form.html">Form Curriculum</a></li>
+                <li><a href="colorpiker.html">color piker</a></li>
+                <li><a href="imagesilder.html">Image Silder</a></li>
+                <li><a href="Accordion.html">Accordion</a></li>
+                <li><a href="imagegallery.html">Image Gallery</a></li>
+            </ul>
+
+        </nav>
+
+
+    </header>
+    <!-- header end -->
+    <div class="parent"></div>
+    <div class="overlay"></div>
+    <audio id="audio" src="water-drip-45622.mp3"></audio>
+    <!-- script start -->
+    <script>
+        var parent = document.querySelector(".parent");
+        var overlay = document.querySelector(".overlay");
+        var audio = document.querySelector("#audio");
+        var message = ["well", "done", "great", "job", "keep", "going", "nice", "work", "super", "cool"];
+       for (var i = 1; i <= 20; i++) {
+            var box = document.createElement("div");
+            box.classList.add("box");
+            var r = parseInt(Math.random() * 256).toString(16).padStart(2, "0");
+            var g = parseInt(Math.random() * 256).toString(16).padStart(2, "0");
+            var b = parseInt(Math.random() * 256).toString(16).padStart(2, "0");
+            var code = "#" + r + g + b;
+            box.style.backgroundColor = code;
+            box.innerText = code
+            //   console.log( "#"+r+g+b);
+            parent.appendChild(box)
+
+            box.addEventListener(
+                "click",
+                function (e) {
+                    // console.log(e.target.innerText);
+                    navigator.clipboard.writeText(e.target.innerText)
+                    overlay.style.transform = ` scale(1)`
+                    overlay.style.background = e.target.innerText;
+                    overlay.innerText = message[parseInt(Math.random() * message.length - 1)]
+                    audio.play()
+
+                    setTimeout(
+                        function () {
+                            overlay.style.transform = ` scale(0)`
+                        },
+                        1000
+                    )
+                }
+            )
+
+
+        }
+
+    </script>
+    <!-- script end -->
+
+</body>
+
+</html>

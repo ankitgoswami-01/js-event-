@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    *{
+        padding: 0px;
+        margin: 0px;
+        box-sizing: border-box;
+    }
+     .form-container {
+      width: 400px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      margin: 50px auto;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    .checkbox-group {
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .error {
+      color: blue;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- header start -->
+  <header>
+    <nav>
+      <div class="logo">
+        <a href="todolist.html"><img src="img/JavaScript-Logo.png" alt=""></a>
+      </div>
+      <ul>
+        <li><a href="todolist.html">To-Do App</a></li>
+        <li><a href="form.html">Form Curriculum</a></li>
+        <li><a href="colorpiker.html">color piker</a></li>
+        <li><a href="imagesilder.html">Image Silder</a></li>
+        <li><a href="Accordion.html">Accordion</a></li>
+        <li><a href="imagegallery.html">Image Gallery</a></li>
+      </ul>
+
+    </nav>
+
+
+  </header>
+  <!-- header end -->
+   <!-- form-container start -->
+  <div class="form-container">
+    <h2> Form Curriculum</h2>
+    <form id="myForm" onsubmit="return validateForm()">
+      <label>Name</label>
+      <input type="text" id="name" placeholder="Your Name">
+      <div id="nameError" class="error"></div>
+
+      <label>Phone Number</label>
+      <input type="text" id="phone" placeholder="Enter 10-digit number">
+      <div id="phoneError" class="error"></div>
+
+      <label>Occupation</label>
+      <select id="occupation">
+        <option value="">Select Occupation</option>
+        <option value="Student">Student</option>
+        <option value="Professional">Professional</option>
+        <option value="Other">Other</option>
+      </select>
+      <div id="occupationError" class="error"></div>
+
+      <label>Highest Education</label>
+      <select id="education">
+        <option value="">Select Education</option>
+        <option value="10th">10th</option>
+        <option value="12th">12th</option>
+        <option value="Graduate">Graduate</option>
+        <option value="Post Graduate">Post Graduate</option>
+      </select>
+      <div id="educationError" class="error"></div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="policy">
+        <label for="policy">I agree to Privacy Policy & Terms</label>
+        <div id="policyError" class="error"></div>
+      </div>
+
+     
+
+      <button type="submit" class="btn">Continue</button>
+    </form>
+  </div>
+  <!-- form-container end -->
+  <!-- script start -->
+  <script>
+    function validateForm() {
+      // clear old errors
+
+      var name = document.getElementById("name").value.trim();
+      var phone = document.getElementById("phone").value.trim();
+      var occupation = document.getElementById("occupation").value;
+      var education = document.getElementById("education").value;
+      var policy = document.getElementById("policy").checked;
+      var isValid = true;
+
+      if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required.";
+        isValid = false;
+      }
+
+      if (phone === "" || isNaN(phone) || phone.length !== 10 || phone[0] < '6') {
+        document.getElementById("phoneError").innerText = "Enter valid 10-digit Indian number.";
+        isValid = false;
+      }
+
+      if (occupation === "") {
+        document.getElementById("occupationError").innerText = "Please select occupation.";
+        isValid = false;
+      }
+
+      if (education === "") {
+        document.getElementById("educationError").innerText = "Please select education.";
+        isValid = false;
+      }
+
+      if (!policy) {
+        document.getElementById("policyError").innerText = "You must agree to policy.";
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert("Form submitted successfully!");
+        document.getElementById("myForm").reset();
+      }
+
+      return false; 
+    }
+  </script>
+    <!-- script end -->
+</body>
+
+</html>

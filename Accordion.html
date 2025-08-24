@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+</head>
+
+<body>
+    <!-- header start -->
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="todolist.html"><img src="img/JavaScript-Logo.png" alt=""></a>
+            </div>
+            <ul>
+                <li><a href="todolist.html">To-Do App</a></li>
+                <li><a href="form.html">Form Curriculum</a></li>
+                <li><a href="colorpiker.html">color piker</a></li>
+                <li><a href="imagesilder.html">Image Silder</a></li>
+                <li><a href="Accordion.html">Accordion</a></li>
+                <li><a href="imagegallery.html">Image Gallery</a></li>
+            </ul>
+
+        </nav>
+
+
+    </header>
+    <!-- header end -->
+     <!--container_part start  -->
+
+    <div class="container_part">
+        <div class="accordion-header">
+            <h1> Frequently Asked Questions</h1>
+            <div class="accordion-items">
+                <div class="header_part">
+                    <button class="button">1. How does React work?<i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-minus"></i></button>
+                </div>
+                <div class="content">
+
+                    <p>Understanding the inner workings of React is crucial for any MERN stack developer. This question
+                        often delves into the virtual DOM and the reconciliation process. A solid grasp of React’s
+                        component-based architecture is equally important to showcase your proficiency.
+                    </p>
+
+                </div>
+
+            </div>
+            <div class="accordion-items">
+                <div class="header_part">
+                    <button class="button">2. What are props in React?<i class="fa-solid fa-plus"></i><i
+                            class="fa-solid fa-minus"></i></button>
+                </div>
+                <div class="content">
+                    <p>React’s props play a pivotal role in passing data between components. An in-depth understanding
+                        of props and their manipulation is crucial for effective communication between different parts
+                        of your React application.
+                    </p>
+
+                </div>
+            </div>
+            <div class="accordion-items">
+                <div class="header_part">
+                    <button class="button">3. What Is Replication In MongoDB?<i class="fa-solid fa-plus"></i><i
+                            class="fa-solid fa-minus"></i></button>
+                </div>
+                <div class="content">
+                    <p>MongoDB’s replication ensures data redundancy and fault tolerance, vital aspects of database
+                        management. Explaining how MongoDB handles replication showcases your knowledge of ensuring data
+                        integrity in distributed environments.
+                    </p>
+
+                </div>
+            </div>
+            <div class="accordion-items">
+                <div class="header_part">
+                    <button class="button">4. What do you mean by Asynchronous API?<i class="fa-solid fa-plus"></i><i
+                            class="fa-solid fa-minus"></i>
+                    </button>
+                </div>
+                <div class="content">
+                    <p>In the context of MERN stack development, dealing with asynchronous operations is inevitable.
+                        Clarifying the concept of asynchronous APIs and how they contribute to non-blocking operations
+                        is essential.
+                    </p>
+
+                </div>
+            </div>
+            <div class="accordion-items">
+                <div class="header_part">
+                    <button class="button">5. How does Node.js handle child threads?<i class="fa-solid fa-plus"></i><i
+                            class="fa-solid fa-minus"></i>
+                    </button>
+                </div>
+                <div class="content">
+                    <p>Node.js is known for its single-threaded event loop. Clarifying how Node.js handles child threads
+                        in the context of this event-driven architecture illustrates your understanding of concurrency
+                        in Node.js.
+                    </p>
+
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+    <!-- container_part end -->
+     <!-- script start -->
+    <script>
+        var content = document.querySelectorAll(".content");
+        var items = document.querySelectorAll(".accordion-items");
+        var buttons = document.querySelectorAll(".button");
+        var icon1 = document.querySelectorAll(".fa-plus");
+        var icon2 = document.querySelectorAll(".fa-minus");
+        buttons.forEach(
+            function (btn, index) {
+                btn.addEventListener(
+                    "click", function () {
+                        content.forEach(
+                            function (data, i) {
+                                if (index == i) {
+                                    content[i].classList.toggle("show");
+                                    items[i].style.backgroundColor = "rgb(243, 244, 249)";
+                                    icon1[i].classList.toggle("hide");
+                                    icon2[i].classList.toggle("display");
+                                } else {
+                                    content[i].classList.remove("show");
+                                    icon1[i].classList.remove("hide");
+                                    icon2[i].classList.remove("display");
+
+
+                                }
+                            }
+                        )
+                    }
+                )
+            }
+        )
+
+    </script>
+    <!-- script end -->
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
